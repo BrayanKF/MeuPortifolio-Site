@@ -65,7 +65,7 @@ http-server -p 8000
 - **Interactive skill bars** with IntersectionObserver
 - **3D tilt effects** on project cards
 - **Image clipping** for RadarTop screenshots (hiding mobile status bar)
-- **Contact form** with client-side validation
+- **Contact form** with client-side validation and mailto handoff (opens the visitor email app; no backend required)
 - **Language toggle** in navbar
 - **Download CV** button
 
@@ -84,7 +84,7 @@ Note: The double extensions (`.jpg.jpeg`, `.png.png`) are intentional and match 
 
 ## 📄 Resume/CV
 
-Place your resume/CV PDF file at `assets/curriculo-kaell.pdf` and link it from the "Baixar Currículo" button in the hero section.
+The resume/CV is already included at `assets/curriculo_kaell.pdf` and linked from the hero section.
 
 ## 🌐 Deployment
 

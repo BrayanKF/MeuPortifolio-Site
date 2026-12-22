@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
 
   <!-- ═══════════════════════════════════════════════
        NAVBAR
@@ -55,14 +56,14 @@
           <span class="lang-separator" aria-hidden="true">|</span>
           <span class="lang-option" data-lang="en" data-i18n="lang-en">EN</span>
         </button>
-        <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
+        <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-menu" type="button">
           <span></span><span></span><span></span>
         </button>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
 
     <!-- ═══════════════════════════════════════════════
          HERO
@@ -107,7 +108,7 @@
         </div>
 
         <!-- Right: profile photo -->
-        <div class="hero-visual" aria-hidden="true">
+        <div class="hero-visual">
           <div class="hero-img-wrap">
             <img src="img/perfil.jpg.jpeg" alt="Foto de Kaell Brayan" loading="eager" />
             <div class="hero-badge">
@@ -595,7 +596,7 @@
 
           <!-- Right: form -->
           <div class="contact-form" data-aos="fade-left" data-aos-delay="100">
-            <form id="contact-form" novalidate>
+            <form id="contact-form" >
               <div class="form-group">
                 <label for="cf-name" data-i18n="form-name">Seu nome</label>
                 <input type="text" id="cf-name" name="name" placeholder="Maria Silva" required autocomplete="name" />
@@ -642,85 +643,6 @@
 
   <!-- AOS Library -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-
-  <!-- Inline bootstrap: AOS + nav + skill bars -->
-  <script>
-    // ── AOS init ──────────────────────────────────
-    AOS.init({ duration: 640, once: true, offset: 60, easing: 'ease-out-cubic' });
-
-    // ── Navbar scroll glass effect ─────────────────
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-      navbar.classList.toggle('scrolled', window.scrollY > 40);
-    }, { passive: true });
-
-    // ── Mobile nav toggle ──────────────────────────
-    const navToggle = document.getElementById('nav-toggle');
-    const navMenu   = document.getElementById('nav-menu');
-    navToggle.addEventListener('click', () => {
-      const open = navMenu.classList.toggle('open');
-      navToggle.setAttribute('aria-expanded', open);
-    });
-    navMenu.querySelectorAll('a').forEach(link =>
-      link.addEventListener('click', () => {
-        navMenu.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-      })
-    );
-
-    // ── Skill bar animated fill ────────────────────
-    const skillObs = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const el  = entry.target;
-          const pct = parseFloat(el.dataset.pct) || 0;
-          el.style.transform = `scaleX(${pct})`;
-          skillObs.unobserve(el);
-        }
-      });
-    }, { threshold: 0.2 });
-    document.querySelectorAll('.skill-fill').forEach(f => skillObs.observe(f));
-
-    // ── Contact form (client-side only) ───────────
-    const form    = document.getElementById('contact-form');
-    const formMsg = document.getElementById('form-msg');
-
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      formMsg.className = 'form-msg';
-      formMsg.textContent = '';
-
-      const name    = form.querySelector('#cf-name').value.trim();
-      const email   = form.querySelector('#cf-email').value.trim();
-      const message = form.querySelector('#cf-message').value.trim();
-
-      if (!name || !email || !message) {
-        formMsg.classList.add('err');
-        formMsg.textContent = 'Por favor, preencha os campos obrigatórios.';
-        return;
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        formMsg.classList.add('err');
-        formMsg.textContent = 'Informe um e-mail válido.';
-        return;
-      }
-
-      const btn = form.querySelector('.form-submit');
-      btn.disabled = true;
-      btn.textContent = 'Enviando…';
-
-      // Simulação — substituir por Formspree ou backend real
-      setTimeout(() => {
-        formMsg.classList.add('ok');
-        formMsg.textContent = 'Mensagem enviada! Responderei em breve. 🎉';
-        form.reset();
-        btn.disabled = false;
-        btn.setAttribute('data-i18n', 'form-submit');
-        // Re-apply current language text
-        if (window.applyLang) window.applyLang();
-      }, 1200);
-    });
-  </script>
 
   <!-- i18n + interactivity -->
   <script src="js/script.js"></script>
